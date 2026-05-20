@@ -1,3 +1,0 @@
-2026-03-07 21:12:21.651 | INFO     | app.agent.nodes.extract_keywords:extract_keywords:33 - 抽取关键词: ['统计华北地区的销售总额', '华北地区', '销售总额', '统计']
-2026-03-07 22:28:06.048 | INFO     | app.agent.nodes.extract_keywords:extract_keywords:33 - 抽取关键词: ['统计', '统计华北地区的销售总额', '华北地区', '销售总额']
-2026-03-07 22:28:12.133 | INFO     | app.agent.nodes.recall_column:recall_column:43 - 检索到字段信息：['dim_region.region_name', 'dim_region.province', 'dim_region.country', 'dim_region.region_id', 'fact_order.region_id', 'dim_date.year', 'dim_date.month', 'fact_order.date_id', 'dim_date.date_id', 'fact_order.order_quantity', 'fact_order.order_amount']
