@@ -40,5 +40,5 @@ es:
 
 llm:
   model_name: gpt-5.2-codex
-  api_key: sk-3COlxpWA3boCfzTRHf77fxs405yfzsDxED8sxIOpbzm3Hfh6
+  api_key: sk-IXe4S3zC3V215DRVuMH7WemqLb7g7uM7MBAnpYLqvxFYHgxl
   base_url: https://api.openai-proxy.org/v1
