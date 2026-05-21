@@ -1,6 +1,7 @@
 import asyncio
 
 import qdrant_client
+from langchain_huggingface import HuggingFaceEmbeddings
 from langgraph.constants import START, END
 from langgraph.graph import StateGraph
 
@@ -18,6 +19,7 @@ from app.agent.nodes.recall_value import recall_value
 from app.agent.nodes.run_sql import run_sql
 from app.agent.nodes.validate_sql import validate_sql
 from app.agent.state import DataAgentState
+from app.clients.embedding_client_manager import embedding_client_manager
 from app.clients.qdrant_client_manager import qdrant_client_manager
 from app.repositories.qdrant.column_qdrant_repository import ColumnQdrantRepository
 
@@ -71,9 +73,11 @@ if __name__ == '__main__':
     async def test():
         qdrant_client_manager.init()
         column_qdrant_repository = ColumnQdrantRepository(qdrant_client_manager.client)
+        embedding_client_manager.init()
 
         state = DataAgentState(query="统计2023年的华北地区的销售总额")
-        context = DataAgentContext(column_qdrant_repository=column_qdrant_repository)
+        context = DataAgentContext(column_qdrant_repository=column_qdrant_repository,
+                                   embedding_client=embedding_client_manager.client)
         async for chunk in graph.astream(input=state, context=context, stream_mode="custom"):
             print(chunk)
 
