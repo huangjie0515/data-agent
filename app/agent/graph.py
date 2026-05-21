@@ -1,3 +1,5 @@
+import asyncio
+
 from langgraph.constants import START, END
 from langgraph.graph import StateGraph
 
@@ -59,4 +61,15 @@ graph_builder.add_edge("run_sql", END)
 
 graph = graph_builder.compile()
 
-print(graph.get_graph().draw_mermaid())
+# 输出Mermaid图
+# print(graph.get_graph().draw_mermaid())
+
+if __name__ == '__main__':
+    async def test():
+        state = DataAgentState()
+        context = DataAgentContext()
+        async for chunk in graph.astream(input=state, context=context, stream_mode="custom"):
+            print(chunk)
+
+
+    asyncio.run(test())

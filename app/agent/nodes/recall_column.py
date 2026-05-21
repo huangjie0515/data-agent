@@ -1,3 +1,5 @@
+import asyncio
+
 from langgraph.runtime import Runtime
 
 from app.agent.context import DataAgentContext
@@ -10,4 +12,6 @@ async def recall_column(state: DataAgentState, runtime: Runtime[DataAgentContext
     :param state: 状态
     :return: 状态
     """
-    pass
+    writer = runtime.stream_writer
+    writer("召回列\n")
+    await asyncio.sleep(1)

@@ -1,3 +1,5 @@
+import asyncio
+
 from langgraph.runtime import Runtime
 
 from app.agent.context import DataAgentContext
@@ -10,4 +12,7 @@ async def add_extra_context(state: DataAgentState, runtime: Runtime[DataAgentCon
     :param state: 状态
     :return: 状态
     """
-    pass
+    writer = runtime.stream_writer
+    writer("添加额外上下文\n")
+    await asyncio.sleep(1)
+

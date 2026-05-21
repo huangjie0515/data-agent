@@ -1,3 +1,5 @@
+import asyncio
+
 from langgraph.runtime import Runtime
 
 from app.agent.context import DataAgentContext
@@ -10,4 +12,6 @@ async def merge_retrieved_info(state: DataAgentState, runtime: Runtime[DataAgent
     :param state: 状态
     :return: 状态
     """
-    pass
+    writer = runtime.stream_writer
+    writer("合并检索到的信息\n")
+    await asyncio.sleep(1)
