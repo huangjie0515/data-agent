@@ -2,9 +2,15 @@ from langchain.chat_models import init_chat_model
 
 from app.core.log import logger
 from app.conf.app_config import app_config
+import os
 
-llm = init_chat_model(model=app_config.llm.model_name, model_provider="openai",
-                      base_url=app_config.llm.base_url, api_key=app_config.llm.api_key, temperature=0)
+llm = init_chat_model(
+    model="qwen-plus",
+    model_provider="openai",
+    api_key=os.getenv("aliQwen-api"),
+    temperature=0.0,
+    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
+)
 
 if __name__ == '__main__':
     response = llm.invoke("你好")
