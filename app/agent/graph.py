@@ -66,7 +66,7 @@ graph = graph_builder.compile()
 
 if __name__ == '__main__':
     async def test():
-        state = DataAgentState()
+        state = DataAgentState(query="统计2023年的华北地区的销售总额")
         context = DataAgentContext()
         async for chunk in graph.astream(input=state, context=context, stream_mode="custom"):
             print(chunk)

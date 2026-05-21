@@ -15,3 +15,5 @@ async def extract_keywords(state: DataAgentState, runtime: Runtime[DataAgentCont
     writer = runtime.stream_writer
     writer("提取关键词\n")
     await asyncio.sleep(1)
+    query = state["query"]
+    print(query)
