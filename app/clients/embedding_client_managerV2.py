@@ -1,6 +1,7 @@
 import asyncio
 import os
 from openai import AsyncOpenAI
+from app.core.log import logger
 
 embedding_client_v2 = AsyncOpenAI(
     # 各地域的API Key不同。获取API Key：https://help.aliyun.com/zh/model-studio/get-api-key
@@ -18,6 +19,7 @@ async def get_embedding(text: str):
     )
     return resp.data[0].embedding
 
+
 async def get_embedding_document(text: str):
     resp = await embedding_client_v2.embeddings.create(
         model="text-embedding-v4",
@@ -25,6 +27,19 @@ async def get_embedding_document(text: str):
         # 将向量维度设置为 256
     )
     return resp.data[0].embedding
+
+
+async def aembed_documents(texts: list[str]) -> list[list[float]]:
+    """批量向量化文本（兼容原脚本调用逻辑）"""
+    try:
+        response = await embedding_client_v2.embeddings.create(
+            model="text-embedding-v4",  # 必须与 Ollama 中模型名完全一致
+            input=texts
+        )
+        return [item.embedding for item in response.data]
+    except Exception as e:
+        logger.error(f"向量化失败: {e}")
+        raise
 
 
 if __name__ == '__main__':

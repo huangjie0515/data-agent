@@ -2,10 +2,11 @@ import uuid
 from dataclasses import asdict
 from pathlib import Path
 
-from langchain_huggingface import HuggingFaceEndpointEmbeddings
 from omegaconf import OmegaConf
 
+from app.clients.embedding_client_managerV2 import aembed_documents
 from app.conf.meta_config import MetaConfig
+from app.core.log import logger
 from app.entities.column_info import ColumnInfo
 from app.entities.column_metric import ColumnMetric
 from app.entities.metric_info import MetricInfo
@@ -16,20 +17,18 @@ from app.repositories.mysql.dw.dw_mysql_repository import DWMySQLRepository
 from app.repositories.mysql.meta.meta_mysql_repository import MetaMySQLRepository
 from app.repositories.qdrant.column_qdrant_repository import ColumnQdrantRepository
 from app.repositories.qdrant.metric_qdrant_repository import MetricQdrantRepository
-from app.core.log import logger
+
 
 class MetaKnowledgeService:
     def __init__(self,
                  meta_mysql_repository: MetaMySQLRepository,
                  dw_mysql_repository: DWMySQLRepository,
                  column_qdrant_repository: ColumnQdrantRepository,
-                 embedding_client: HuggingFaceEndpointEmbeddings,
                  value_es_repository: ValueESRepository,
                  metric_qdrant_repository: MetricQdrantRepository):
         self.meta_mysql_repository: MetaMySQLRepository = meta_mysql_repository
         self.dw_mysql_repository: DWMySQLRepository = dw_mysql_repository
         self.column_qdrant_repository: ColumnQdrantRepository = column_qdrant_repository
-        self.embedding_client: HuggingFaceEndpointEmbeddings = embedding_client
         self.value_es_repository: ValueESRepository = value_es_repository
         self.metric_qdrant_repository: MetricQdrantRepository = metric_qdrant_repository
 
@@ -95,10 +94,10 @@ class MetaKnowledgeService:
         # 向量化
         embeddings: list[list[float]] = []
         embedding_texts = [point['embedding_text'] for point in points]
-        embedding_batch_size = 20
+        embedding_batch_size = 10
         for i in range(0, len(embedding_texts), embedding_batch_size):
             batch_embedding_texts = embedding_texts[i:i + embedding_batch_size]
-            batch_embeddings = await self.embedding_client.aembed_documents(batch_embedding_texts)
+            batch_embeddings = await aembed_documents(batch_embedding_texts)
             embeddings.extend(batch_embeddings)
 
         ids = [point['id'] for point in points]
@@ -183,7 +182,7 @@ class MetaKnowledgeService:
         embedding_batch_size = 20
         for i in range(0, len(embedding_texts), embedding_batch_size):
             batch_embedding_texts = embedding_texts[i:i + embedding_batch_size]
-            batch_embeddings = await self.embedding_client.aembed_documents(batch_embedding_texts)
+            batch_embeddings = await aembed_documents(batch_embedding_texts)
             embeddings.extend(batch_embeddings)
 
         ids = [point['id'] for point in points]
