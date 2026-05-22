@@ -18,7 +18,7 @@ async def recall_metric(state: DataAgentState, runtime: Runtime[DataAgentContext
     :param state: 状态
     :return: 状态
     """
-    """ 
+
     writer = runtime.stream_writer
     writer({"type": "progress", "step": "召回指标", "status": "running"})
 
@@ -45,9 +45,8 @@ async def recall_metric(state: DataAgentState, runtime: Runtime[DataAgentContext
             if metric_info.id not in metric_info_map:
                 metric_info_map[metric_info.id] = metric_info
 
-        retrieved_metrics: list[MetricInfo] = list(metric_info_map.values())
-        writer({"type": "progress", "step": "召回指标", "status": "success"})
-        logger.info(f"召回指标: {list(metric_info_map.keys())}")
+    retrieved_metrics: list[MetricInfo] = list(metric_info_map.values())
+    writer({"type": "progress", "step": "召回指标", "status": "success"})
+    logger.info(f"召回指标: {list(metric_info_map.keys())}")
 
-        return {"retrieved_metrics": retrieved_metrics}
-"""
+    return {"retrieved_metrics": retrieved_metrics}
