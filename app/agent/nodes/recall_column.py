@@ -3,6 +3,7 @@ import asyncio
 from langchain_core.output_parsers import StrOutputParser, JsonOutputParser
 from langchain_core.prompts import PromptTemplate
 from app.clients.embedding_client_managerV2 import get_embedding
+from app.entities.column_info import ColumnInfo
 
 from app.prompt.prompt_loader import load
 from langgraph.runtime import Runtime
@@ -37,5 +38,5 @@ async def recall_column(state: DataAgentState, runtime: Runtime[DataAgentContext
     for keyword in keywords:
         # 对keywords进行向量化 embedding
         embedding = await get_embedding(keyword)
-        results = column_qdrant_repository.search(embedding)
+        results: list[ColumnInfo] = await column_qdrant_repository.search(embedding)
         print(f"最终结果:{results}")

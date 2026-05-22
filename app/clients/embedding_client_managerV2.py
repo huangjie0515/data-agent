@@ -18,6 +18,14 @@ async def get_embedding(text: str):
     )
     return resp.data[0].embedding
 
+async def get_embedding_document(text: str):
+    resp = await embedding_client_v2.embeddings.create(
+        model="text-embedding-v4",
+        input=[text],
+        # 将向量维度设置为 256
+    )
+    return resp.data[0].embedding
+
 
 if __name__ == '__main__':
     embedding = asyncio.run(get_embedding("What is deep learning?"))
