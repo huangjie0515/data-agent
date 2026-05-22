@@ -22,8 +22,8 @@ async def recall_column(state: DataAgentState, runtime: Runtime[DataAgentContext
 
     keywords = state["keywords"]
     logger.info(f"召回列: {keywords}")
-    column_qdrant_repository = runtime["column_qdrant_repository"]
-    embedding_client = runtime["embedding_client"]
+    column_qdrant_repository = runtime.get("column_qdrant_repository")
+    embedding_client = runtime.get("embedding_client")
 
     query = state["query"]
     prompt = PromptTemplate(template=load("extend_keywords_for_column_recall"), input_variables=["query"])
@@ -37,4 +37,4 @@ async def recall_column(state: DataAgentState, runtime: Runtime[DataAgentContext
     # 从qdrant中检索字段信息
     for keyword in keywords:
         # 对keywords进行向量化 embedding
-        print(keyword)
+        logger.info(f"向量化: {keyword}")
