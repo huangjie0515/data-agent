@@ -37,14 +37,13 @@ async def recall_column(state: DataAgentState, runtime: Runtime[DataAgentContext
         # 对keywords进行向量化 embedding
         embedding = await get_embedding(keyword)
         # 向量检索
-        column_current_infos: list[ColumnInfo] = await column_qdrant_repository.search(embedding, score_threshold=0.6,
-                                                                                       limit=10)
+        column_current_infos: list[ColumnInfo] = await column_qdrant_repository.search(embedding, limit=10)
         for column_info in column_current_infos:
             if column_info.id not in column_info_map:
                 column_info_map[column_info.id] = column_info
 
-        retrieved_columns: list[ColumnInfo] = list(column_info_map.values())
-        writer({"type": "progress", "step": "召回字段", "status": "success"})
-        logger.info(f"召回列: {list(column_info_map.keys())}")
-
-        return {"retrieved_columns": retrieved_columns}
+    retrieved_columns: list[ColumnInfo] = list(column_info_map.values())
+    writer({"type": "progress", "step": "召回字段", "status": "success"})
+    logger.info(f"召回列: {list(column_info_map.keys())}")
+    logger.info(f"召回列: {list(column_info_map.keys()).__len__()}")
+    return {"retrieved_columns": retrieved_columns}
