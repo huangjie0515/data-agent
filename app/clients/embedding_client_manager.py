@@ -18,6 +18,7 @@ class EmbeddingClientManager:
 
 
 embedding_client_manager = EmbeddingClientManager(app_config.embedding)
+embedding_client_manager.init()
 
 if __name__ == '__main__':
     embedding_client_manager.init()

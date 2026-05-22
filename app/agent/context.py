@@ -7,4 +7,4 @@ from app.repositories.qdrant.column_qdrant_repository import ColumnQdrantReposit
 
 class DataAgentContext(TypedDict):
     column_qdrant_repository: ColumnQdrantRepository
-    embedding_client: OpenAIEmbeddings
+    embedding_client: OpenAIEmbeddings|None
