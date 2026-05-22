@@ -36,4 +36,6 @@ async def recall_column(state: DataAgentState, runtime: Runtime[DataAgentContext
     # 从qdrant中检索字段信息
     for keyword in keywords:
         # 对keywords进行向量化 embedding
-        logger.info(f"向量化: {keyword}")
+        embedding =await embedding_client.aembed_query(keyword)
+
+        results = await column_qdrant_repository.search(embedding)
