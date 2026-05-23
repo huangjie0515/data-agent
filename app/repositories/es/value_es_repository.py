@@ -40,3 +40,16 @@ class ValueESRepository:
                 )
                 batch_operations.append(asdict(value_info))
             await self.client.bulk(operations=batch_operations)
+
+    async def search(self, keyword: str, score_threshold: float = 0.5, limit: int = 10) -> list[ValueInfo]:
+        response = await self.client.search(
+            index=self.index_name,
+            query={
+                "match": {
+                    "value": keyword
+                }
+            },
+            size=limit,
+            min_score=score_threshold
+        )
+        return [ValueInfo(**hit['_source']) for hit in response['hits']['hits']]
