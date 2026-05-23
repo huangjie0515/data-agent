@@ -44,6 +44,6 @@ async def recall_column(state: DataAgentState, runtime: Runtime[DataAgentContext
 
     retrieved_columns: list[ColumnInfo] = list(column_info_map.values())
     writer({"type": "progress", "step": "召回字段", "status": "success"})
-    logger.info(f"召回列: {list(column_info_map.keys())}")
-    logger.info(f"召回列: {list(column_info_map.keys()).__len__()}")
+    logger.info(f"召回字段: {list(column_info_map.keys())}")
+    logger.info(f"召回字段: {list(column_info_map.keys()).__len__()}")
     return {"retrieved_columns": retrieved_columns}
