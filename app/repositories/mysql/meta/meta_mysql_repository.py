@@ -4,6 +4,7 @@ from app.entities.column_info import ColumnInfo
 from app.entities.column_metric import ColumnMetric
 from app.entities.metric_info import MetricInfo
 from app.entities.table_info import TableInfo
+from app.models.column_info import ColumnInfoMySQL
 from app.repositories.mysql.meta.mappers.column_info_mapper import ColumnInfoMapper
 from app.repositories.mysql.meta.mappers.column_metric_mapper import ColumnMetricMapper
 from app.repositories.mysql.meta.mappers.metric_info_mapper import MetricInfoMapper
@@ -25,3 +26,15 @@ class MetaMySQLRepository:
 
     def save_column_metrics(self, column_metrics: list[ColumnMetric]):
         self.session.add_all([ColumnMetricMapper.to_model(column_metric) for column_metric in column_metrics])
+
+    async def get_column_info_by_id(self, id: str) -> ColumnInfo | None:
+        column_info: ColumnInfoMySQL | None = await self.session.get(ColumnInfoMySQL, id)
+        if column_info is not None:
+            return ColumnInfoMapper.to_entity(column_info)
+        return None
+
+    async def get_key_columns_by_table_id(self, table_id: str) -> list[ColumnInfo]:
+        key_columns: list[ColumnInfo] = []
+        key_columns.extend([ColumnInfoMapper.to_entity(column_info) for column_info in
+                            await self.session.execute(ColumnInfoMySQL.select().where(ColumnInfoMySQL.is_key == True))])
+        return key_columns
