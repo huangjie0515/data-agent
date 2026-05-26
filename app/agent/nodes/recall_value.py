@@ -29,12 +29,14 @@ async def recall_value(state: DataAgentState, runtime: Runtime[DataAgentContext]
 
     result = await chain.ainvoke({"query": query})
     keywords = list(set(keywords + result))
+    logger.info(f"----------------召回值关键词: {keywords}")
 
     # 从es中检索指标信息
     value_info_map: dict[str, ValueInfo] = {}
     for keyword in keywords:
         # 向量检索
         metric_current_infos: list[ValueInfo] = await value_es_repository.search(keyword)
+        logger.info(f"----------------召回值关键词:{keyword} 检索到的指标信息: {metric_current_infos}")
         for metric_info in metric_current_infos:
             if metric_info.id not in value_info_map:
                 value_info_map[metric_info.id] = metric_info

@@ -93,7 +93,7 @@ if __name__ == '__main__':
                 meta_mysql_repository=meta_mysql_repository,
                 dw_mysql_repository=dw_mysql_repository
             )
-            state = DataAgentState(query="统计去年各地区的销售总额")
+            state = DataAgentState(query="统计去年华北地区的销售总额")
             async for chunk in graph.astream(input=state, context=context, stream_mode="custom"):
                 print(chunk)
 
