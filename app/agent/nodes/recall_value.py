@@ -41,6 +41,6 @@ async def recall_value(state: DataAgentState, runtime: Runtime[DataAgentContext]
 
     retrieved_values: list[ValueInfo] = list(value_info_map.values())
     writer({"type": "progress", "step": "召回值", "status": "success"})
-    logger.info(f"召回值: {list(value_info_map.keys())}")
+    logger.info(f"召回值: {retrieved_values}")
 
     return {"retrieved_values": retrieved_values}

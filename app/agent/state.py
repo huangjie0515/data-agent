@@ -51,8 +51,8 @@ class DataAgentState(TypedDict):
     retrieved_metrics: list[MetricInfo]  # 召回的值信息
     retrieved_values: list[ValueInfo]  # 召回的值信息
 
-    tables: list[TableInfoState]  # 表信息状态
-    metrics: list[MetricInfoState]  # 指标信息状态
+    table_infos: list[TableInfoState]  # 表信息状态
+    metric_infos: list[MetricInfoState]  # 指标信息状态
     dates: list[DateInfoState]  # 日期信息状态
     db_info: DBInfoState  # 数据库信息状态
     columns: list[ColumnInfoState]  # 字段信息状态
