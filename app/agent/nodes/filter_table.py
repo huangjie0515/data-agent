@@ -34,11 +34,11 @@ async def filter_table(state: DataAgentState, runtime: Runtime[DataAgentContext]
     result = await chain.ainvoke(
         {"query": query, "table_infos": yaml.dump(table_infos, allow_unicode=True, sort_keys=False)})
 
-    filtered_table_info: list[TableInfoState] = []
+    filtered_table_infos: list[TableInfoState] = []
     for table_info in table_infos:
         if table_info["name"] in result:
             table_info["columns"] = [column_info for column_info in table_info["columns"] if
                                      column_info["name"] in result[table_info["name"]]]
-            filtered_table_info.append(table_info)
-    logger.info(f"筛选表结果filter_table::{filtered_table_info}")
-    return {"table_infos": filtered_table_info}
+            filtered_table_infos.append(table_info)
+    logger.info(f"筛选表结果filter_table::{[filter_table_info["name"] for filter_table_info in filtered_table_infos]}")
+    return {"table_infos": filtered_table_infos}
